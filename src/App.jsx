@@ -64,6 +64,50 @@ const projectsData = [
     ],
   },
   {
+    title: 'Claude Connector for Edge',
+    category: 'Open-source browser extension',
+    users: '6,300+', // weekly users in Partner Center, 20 Dec 2026; the store page shows the live count
+    summary: 'Lets AI assistants like Claude and Cursor work in your Microsoft Edge tabs.',
+    why: "AI assistants can fill in forms and look things up on websites, but they need a browser to do it. This lets them use only the tabs you choose, where you're already signed in, without ever seeing your passwords.",
+    highlights: [
+      'The AI can open tabs, read pages, click, type, scroll and take screenshots.',
+      'Safe by default: it only sees tabs you share, skips blocked sites, hides passwords and only accepts connections from your own computer.',
+      'A glow and a moving cursor show what the AI is doing, with a Stop button on the page.',
+    ],
+    install: 'npm install claude-edge-connector',
+    tech: 'JavaScript, Edge Extension (Manifest V3), Node.js, MCP, WebSocket',
+    liveUrl: 'https://microsoftedge.microsoft.com/addons/detail/claude-connector-for-edge/ljllimlbebgjmknelmbfddoejjbblkii',
+    liveLabel: 'View on Edge Add-ons',
+    githubUrl: 'https://github.com/Shivendra-99/claude-edge-connector',
+    points: [
+      'Built an Edge extension and a small local server that let Claude, Cursor and other AI apps use the Edge tabs you choose, with your existing logins.',
+      'Gives the AI 13 browser actions: open tabs, read the page, click, type, scroll and take screenshots.',
+      "Safe by default: the AI only sees tabs you share, there's a blocked-sites list, passwords are hidden, and the server only accepts local connections.",
+      'Shows what the AI is doing with a glow, a moving cursor and a Stop button on the page.',
+    ],
+  },
+  {
+    title: 'Breakless',
+    category: 'Browser extension for Chrome and Edge',
+    summary: 'A browser extension that skips ad breaks on Prime Video, JioHotstar and YouTube.',
+    why: 'Ad breaks interrupt films and shows, and every streaming site runs them differently. Breakless handles all three sites from one install, with nothing to set up.',
+    highlights: [
+      'Skips ad breaks on its own and brings the show straight back with the sound on.',
+      'One on/off switch per site, plus a counter of the ad breaks it has handled.',
+      'No account and no data collection: settings stay in your browser.',
+    ],
+    tech: 'JavaScript, Browser Extension (Manifest V3), Node.js build and tests',
+    liveUrl: 'https://chromewebstore.google.com/detail/breakless/nnhpdkaghaokhcaaddjkplkefjdifdjg',
+    liveLabel: 'View on Chrome Web Store',
+    githubUrl: 'https://github.com/Shivendra-99/Breakless',
+    points: [
+      'One Manifest V3 codebase, published on the Chrome Web Store and Edge Add-ons, with a second build for Firefox.',
+      "Reads the on-screen ad countdown and jumps past the break, then checks the video's own position to confirm the jump landed. Falls back to muted 16x playback when it can't jump.",
+      "Removes the ad schedule from Prime Video and YouTube's player data before it loads, so most ads never start.",
+      'End-to-end tests run in real Chrome against mock player pages, covering stalled countdowns, refused jumps and back-to-back ads.',
+    ],
+  },
+  {
     title: 'shiprocket-react',
     category: 'Open-source developer toolkit',
     summary: 'A toolkit that connects online stores to Shiprocket, the Indian shipping and courier platform.',
@@ -83,28 +127,6 @@ const projectsData = [
       'Ready-made components for pincode delivery checks, the checkout button, OTP address autofill and order tracking.',
       'Keeps Shiprocket keys on the server, caches the 10-day login token and refreshes it when it expires.',
       "Built by studying Shiprocket's official Shopify and WooCommerce plugins to match how they sign checkout requests and calculate parcel size.",
-    ],
-  },
-  {
-    title: 'Claude Connector for Edge',
-    category: 'Open-source browser extension',
-    summary: 'Lets AI assistants like Claude and Cursor work in your Microsoft Edge tabs.',
-    why: "AI assistants can fill in forms and look things up on websites, but they need a browser to do it. This lets them use only the tabs you choose, where you're already signed in, without ever seeing your passwords.",
-    highlights: [
-      'The AI can open tabs, read pages, click, type, scroll and take screenshots.',
-      'Safe by default: it only sees tabs you share, skips blocked sites, hides passwords and only accepts connections from your own computer.',
-      'A glow and a moving cursor show what the AI is doing, with a Stop button on the page.',
-    ],
-    install: 'npm install claude-edge-connector',
-    tech: 'JavaScript, Edge Extension (Manifest V3), Node.js, MCP, WebSocket',
-    liveUrl: 'https://www.npmjs.com/package/claude-edge-connector',
-    liveLabel: 'View on npm',
-    githubUrl: 'https://github.com/Shivendra-99/claude-edge-connector',
-    points: [
-      'Built an Edge extension and a small local server that let Claude, Cursor and other AI apps use the Edge tabs you choose, with your existing logins.',
-      'Gives the AI 13 browser actions: open tabs, read the page, click, type, scroll and take screenshots.',
-      "Safe by default: the AI only sees tabs you share, there's a blocked-sites list, passwords are hidden, and the server only accepts local connections.",
-      'Shows what the AI is doing with a glow, a moving cursor and a Stop button on the page.',
     ],
   },
   {
@@ -424,7 +446,7 @@ export default function App() {
         <Hero email={EMAIL} socialLinks={socialLinks} />
 
         <div className={cn(container, 'pt-4')}>
-          <StatsBento shipped={projectsData.slice(0, 3)} />
+          <StatsBento shipped={projectsData.slice(0, 4)} />
 
           <Section id="experience" title="Experience." subtitle="Five years of production work.">
             {/* Watermelon UI career-1 rows: role + pill, company, location and dates on the right */}

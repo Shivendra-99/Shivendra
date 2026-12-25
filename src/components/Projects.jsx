@@ -33,6 +33,11 @@ function ProjectBody({ p }) {
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h3>
         <span className={pill}>{p.category}</span>
+        {p.users && (
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary tabular-nums">
+            {p.users} weekly users
+          </span>
+        )}
       </div>
       <p className="mt-2 text-base leading-relaxed text-foreground/85 sm:text-lg">{p.summary}</p>
 

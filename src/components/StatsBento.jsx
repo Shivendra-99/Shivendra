@@ -30,6 +30,8 @@ const card = cn(bentoCard, 'justify-start gap-8');
 
 // Adapted from Watermelon UI bento-02: a career timeline beside the products shipped solo.
 export default function StatsBento({ shipped }) {
+  const mostUsed = shipped.find((p) => p.users);
+
   return (
     <section aria-label="Highlights" className="grid grid-cols-1 gap-4 md:grid-cols-3">
       <div className={card}>
@@ -51,30 +53,38 @@ export default function StatsBento({ shipped }) {
                 <p className="font-semibold">{r.company}</p>
                 <p className="text-xs text-muted-foreground tabular-nums">{r.dates}</p>
               </div>
-              <p className="text-sm text-muted-foreground">{r.role}</p>            </li>
+              <p className="text-sm text-muted-foreground">{r.role}</p>
+            </li>
           ))}
         </ol>
       </div>
 
       <div className={cn(card, 'md:col-span-2')}>
-        <Stat eyebrow="Shipped on my own" value={`${shipped.length} products`}>
-          Live and public, each one built solo.
-        </Stat>
-        <ul className="divide-y divide-border border-t border-border">
+        <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
+          <Stat eyebrow="Shipped on my own" value={`${shipped.length} products`}>
+            Live on the web, npm and the browser stores.
+          </Stat>
+          <Stat eyebrow="Most used" value={mostUsed.users}>
+            weekly users on {mostUsed.title}.
+          </Stat>
+        </div>
+        <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
           {shipped.map((p) => (
-            <li key={p.title} className="flex items-center justify-between gap-4 py-3">
-              <div className="min-w-0">
-                <p className="text-sm font-semibold">{p.title}</p>
-                <p className="text-xs text-muted-foreground">{p.category}</p>
-              </div>
+            <li key={p.title} className="border-b border-border last:border-b-0 sm:nth-last-[-n+2]:border-b-0">
               <a
                 href={p.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:bg-foreground hover:text-background"
+                className="group/item flex items-center justify-between gap-4 py-3 transition-colors hover:text-primary"
               >
-                {p.liveLabel}
-                <ArrowUpRight className="size-3" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold">{p.title}</span>
+                  <span className="block text-xs text-muted-foreground">{p.category}</span>
+                </span>
+                <ArrowUpRight
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-primary"
+                  aria-hidden="true"
+                />
               </a>
             </li>
           ))}
